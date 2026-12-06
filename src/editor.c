@@ -5,6 +5,7 @@
 #include <string.h>
 #include "./editor.h"
 #include "./common.h"
+#include "./config.h"
 
 void editor_backspace(Editor *e)
 {
@@ -350,16 +351,16 @@ void editor_render(SDL_Window *window, Free_Glyph_Atlas *atlas, Simple_Renderer 
             Vec4f color = vec4fs(1);
             switch (token.kind) {
             case TOKEN_PREPROC:
-                color = hex_to_vec4f(0x95A99FFF);
+                color = hex_to_vec4f(TOKEN_COLOR_PREPROC);
                 break;
             case TOKEN_KEYWORD:
-                color = hex_to_vec4f(0xFFDD33FF);
+                color = hex_to_vec4f(TOKEN_COLOR_KEYWORD);
                 break;
             case TOKEN_COMMENT:
-                color = hex_to_vec4f(0xCC8C3CFF);
+                color = hex_to_vec4f(TOKEN_COLOR_COMMENT);
                 break;
             case TOKEN_STRING:
-                color = hex_to_vec4f(0x73c936ff);
+                color = hex_to_vec4f(TOKEN_COLOR_STRING);
                 break;
             default:
             {}
@@ -411,8 +412,8 @@ void editor_render(SDL_Window *window, Free_Glyph_Atlas *atlas, Simple_Renderer 
 
         sr->camera_vel = vec2f_mul(
                              vec2f_sub(target, sr->camera_pos),
-                             vec2fs(2.0f));
-        sr->camera_scale_vel = (target_scale - sr->camera_scale) * 2.0f;
+                             vec2fs(LERP_SPEED));
+        sr->camera_scale_vel = (target_scale - sr->camera_scale) * LERP_SPEED;
 
         sr->camera_pos = vec2f_add(sr->camera_pos, vec2f_mul(sr->camera_vel, vec2fs(DELTA_TIME)));
         sr->camera_scale = sr->camera_scale + sr->camera_scale_vel * DELTA_TIME;

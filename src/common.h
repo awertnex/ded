@@ -6,13 +6,6 @@
 #include <stdint.h>
 #include "./la.h"
 
-#define SCREEN_WIDTH 800
-#define SCREEN_HEIGHT 600
-#define FPS 60
-#define DELTA_TIME (1.0f / FPS)
-#define CURSOR_OFFSET 0.13f
-#define INDENT_WIDTH 4
-
 typedef int Errno;
 
 #define SWAP(T, a, b) do { T t = a; a = b; b = t; } while (0)

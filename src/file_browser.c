@@ -1,4 +1,5 @@
 #include <string.h>
+#include "config.h"
 #include "file_browser.h"
 #include "sv.h"
 
@@ -191,8 +192,8 @@ void fb_render(const File_Browser *fb, SDL_Window *window, Free_Glyph_Atlas *atl
 
         sr->camera_vel = vec2f_mul(
                              vec2f_sub(target, sr->camera_pos),
-                             vec2fs(2.0f));
-        sr->camera_scale_vel = (target_scale - sr->camera_scale) * 2.0f;
+                             vec2fs(LERP_SPEED));
+        sr->camera_scale_vel = (target_scale - sr->camera_scale) * LERP_SPEED;
 
         sr->camera_pos = vec2f_add(sr->camera_pos, vec2f_mul(sr->camera_vel, vec2fs(DELTA_TIME)));
         sr->camera_scale = sr->camera_scale + sr->camera_scale_vel * DELTA_TIME;

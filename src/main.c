@@ -19,6 +19,7 @@
 #include "./free_glyph.h"
 #include "./simple_renderer.h"
 #include "./common.h"
+#include "./config.h"
 #include "./lexer.h"
 #include "./sv.h"
 
